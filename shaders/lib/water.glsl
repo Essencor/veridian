@@ -29,7 +29,7 @@ float waterHeight(vec2 p, float t){
 
 
 vec3 waterNormal(vec2 worldXZ, float t, float strength){
-#if WATER_WAVES == 0
+#ifndef WATER_WAVES
     return vec3(0.0, 1.0, 0.0);
 #endif
     float e = 0.25;

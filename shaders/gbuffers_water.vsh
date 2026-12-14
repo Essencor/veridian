@@ -26,7 +26,7 @@ void main(){
     vec3 vn = normalize(gl_NormalMatrix * gl_Normal);
     vec3 wn = normalize(mat3(gbufferModelViewInverse) * vn);
 
-#if WATER_WAVES == 1
+#ifdef WATER_WAVES
     
     
     

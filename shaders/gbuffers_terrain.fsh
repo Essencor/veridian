@@ -64,7 +64,7 @@ void main(){
 
     
     vec3 shadowVis = vec3(1.0);
-#if SHADOWS_ENABLED == 1
+#ifdef SHADOWS_ENABLED
     if(lmcoord.y > 0.01){
         vec3 sp = worldToShadowScreen(worldPos + normalize(worldNormal) * 0.06, shadowModelView, shadowProjection);
         float angle = hash12(gl_FragCoord.xy) * 6.2831853;
@@ -90,7 +90,7 @@ void main(){
     color += applyPlacedBlockLights(color, worldPos, m.normalW, lmcoord, shadowcolor1, shadowModelView, shadowProjection);
 
     float outMatId = 0.0;
-#if COLORED_LIGHTS_ENABLED == 1
+#ifdef COLORED_LIGHTS_ENABLED
     vec3 emitCol = blockEmissionColor(blockId);
     float emitAmt = max(emitCol.r, max(emitCol.g, emitCol.b));
     if(emitAmt > 0.0){

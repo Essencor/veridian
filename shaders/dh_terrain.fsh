@@ -26,7 +26,7 @@ void main(){
     float alpha = vColor.a;
     if(alpha < 0.1) discard;
 
-#if DH_TERRAIN_WATER_FIX == 1
+#ifdef DH_TERRAIN_WATER_FIX
     
     
     
@@ -47,7 +47,7 @@ void main(){
     vec2 lm = vec2(0.0, 1.0);
 
     vec3 shadowVis = vec3(1.0);
-#if SHADOWS_ENABLED == 1
+#ifdef SHADOWS_ENABLED
     if(length(worldPos.xz) < shadowDistance){
         vec3 sp = worldToShadowScreen(worldPos + normalize(worldNormal) * 0.06, shadowModelView, shadowProjection);
         shadowVis = shadowVisibility(shadowtex0, shadowtex1, shadowcolor0, sp,

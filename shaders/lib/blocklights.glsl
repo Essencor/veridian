@@ -27,7 +27,7 @@ float cl_blockEmissionMask(float id){
 vec3 applyPlacedBlockLights(vec3 baseColor, vec3 worldPos, vec3 normalW,
                             vec2 lmcoord, sampler2D scolor1,
                             mat4 shadowMV, mat4 shadowProj){
-#if COLORED_LIGHTS_ENABLED == 0
+#ifndef COLORED_LIGHTS_ENABLED
     return vec3(0.0);
 #endif
 

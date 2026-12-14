@@ -16,7 +16,7 @@ varying float shadowBlockId;
 uniform sampler2D texture;
 
 void main(){
-#if LEAF_SHADOWS_ENABLED == 0
+#ifndef LEAF_SHADOWS_ENABLED
     
     
     

@@ -25,7 +25,6 @@ option.LEAF_SHADOWS_ENABLED.comment=Lets leaves cast shadows. Off avoids blocky 
 
 option.AMBIENT_STRENGTH=Ambient Light
 option.SUNLIGHT_STRENGTH=Sunlight
-option.BLOCKLIGHT_STRENGTH=Block Light
 option.SPECULAR_ENABLED=Specular Highlights
 option.HELD_LIGHT_ENABLED=Held Torch Light
 option.HELD_LIGHT_ENABLED.comment=Torches, lanterns, glowstone, and similar held items give off warm light near the player.
@@ -34,7 +33,6 @@ option.COLORED_LIGHTS_ENABLED.comment=Colored glow/bloom for redstone, soul, sea
 option.COLORED_LIGHT_SPILL_SCREENSPACE=Experimental Colored Spill
 option.COLORED_LIGHT_SPILL_SCREENSPACE.comment=Fake screen-space colored spill from visible light blocks. Off by default because it can create odd halos.
 
-option.ATMOSPHERE_QUALITY=Atmospheric Scattering
 option.SKY_BRIGHTNESS=Sky Brightness
 option.STARS_ENABLED=Stars
 option.MOON_ENABLED=Moon
@@ -52,7 +50,6 @@ option.CLOUD_SPEED=Wind Speed
 
 option.WATER_WAVES=Water Waves
 option.WATER_WAVE_HEIGHT=Wave Height
-option.WATER_REFRACTION=Refraction
 option.WATER_ABSORPTION=Water Tint Depth
 
 option.VL_ENABLED=Volumetric Light

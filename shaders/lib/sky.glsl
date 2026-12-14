@@ -62,7 +62,7 @@ vec3 atmosphere(vec3 dir, vec3 sunDir){
 
 
 vec3 starField(vec3 dir, float frameTime, float dayAmt){
-#if STARS_ENABLED == 0
+#ifndef STARS_ENABLED
     return vec3(0.0);
 #endif
     float night = saturate(1.0 - dayAmt * 2.0);
@@ -76,7 +76,7 @@ vec3 starField(vec3 dir, float frameTime, float dayAmt){
 
 
 vec3 moonDisc(vec3 dir, vec3 sunDir){
-#if MOON_ENABLED == 0
+#ifndef MOON_ENABLED
     return vec3(0.0);
 #endif
     vec3 moonDir = normalize(-sunDir);

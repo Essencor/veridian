@@ -63,7 +63,7 @@ void main(){
 
     
     vec3 shadowVis = vec3(1.0);
-#if SHADOWS_ENABLED == 1
+#ifdef SHADOWS_ENABLED
     if(lmcoord.y > 0.01){
         vec3 sp = worldToShadowScreen(worldPos + nW * 0.06, shadowModelView, shadowProjection);
         shadowVis = shadowVisibility(shadowtex0, shadowtex1, shadowcolor0, sp,

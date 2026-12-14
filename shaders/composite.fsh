@@ -44,7 +44,7 @@ uniform int   heldItemId2;
 
 
 float computeSSAO(vec2 uv, vec3 vpos, vec3 vnorm){
-#if SSAO_ENABLED == 0
+#ifndef SSAO_ENABLED
     return 1.0;
 #endif
     float occ = 0.0;
@@ -75,7 +75,7 @@ float computeSSAO(vec2 uv, vec3 vpos, vec3 vnorm){
 
 
 float volumetricLight(vec3 worldFrag){
-#if VL_ENABLED == 0
+#ifndef VL_ENABLED
     return 0.0;
 #endif
     float len = min(length(worldFrag), 80.0);
@@ -97,7 +97,7 @@ float volumetricLight(vec3 worldFrag){
 }
 
 vec3 sourceColorFromMatId(float matId){
-#if COLORED_LIGHTS_ENABLED == 0
+#ifndef COLORED_LIGHTS_ENABLED
     return vec3(0.0);
 #endif
     float warm = 1.0 - step(0.5, abs(matId - 2.0));
@@ -111,7 +111,7 @@ vec3 sourceColorFromMatId(float matId){
 }
 
 vec3 inferVisibleLightColor(vec3 c){
-#if COLORED_LIGHTS_ENABLED == 0
+#ifndef COLORED_LIGHTS_ENABLED
     return vec3(0.0);
 #endif
     
@@ -139,7 +139,7 @@ vec3 inferVisibleLightColor(vec3 c){
 }
 
 vec3 screenSpaceColoredBlockLight(vec2 uv, vec3 baseColor, vec3 viewPos){
-#if COLORED_LIGHTS_ENABLED == 0
+#ifndef COLORED_LIGHTS_ENABLED
     return vec3(0.0);
 #endif
     vec2 aspect = vec2(viewWidth / max(viewHeight, 1.0), 1.0);
@@ -234,7 +234,7 @@ void main(){
     bool isWaterPix = (!isDH) && waterTagged && (usedDepth < 1.0) && (waterVsSky || waterVsFloor);
 
     
-#if SSR_ENABLED == 1
+#ifdef SSR_ENABLED
     if(isWaterPix){
         
         
@@ -264,7 +264,7 @@ void main(){
     }
 
     
-#if COLORED_LIGHT_SPILL_SCREENSPACE == 1
+#ifdef COLORED_LIGHT_SPILL_SCREENSPACE
     if(!isDH && !isWaterPix){
         scene += screenSpaceColoredBlockLight(texcoord, scene, viewPos);
     }
@@ -277,12 +277,12 @@ void main(){
     scene += sunCol * vl * phase * VL_STRENGTH * 0.08 * dayAmt;
 
     
-#if FOG_ENABLED == 1
+#ifdef FOG_ENABLED
     
     float fogStart = 28.0;
     float fogAmt = 1.0 - exp(-max(dist - fogStart, 0.0) * 0.0016 * FOG_DENSITY);
   #ifdef DISTANT_HORIZONS
-    #if DH_FOG_BLEND == 0
+    #ifndef DH_FOG_BLEND
       if(isDH) fogAmt = 0.0;
     #endif
   #endif

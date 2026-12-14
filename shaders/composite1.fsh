@@ -12,7 +12,7 @@ uniform float viewWidth;
 uniform float viewHeight;
 
 void main(){
-#if BLOOM_ENABLED == 0
+#ifndef BLOOM_ENABLED
     gl_FragData[0] = vec4(0.0);
     return;
 #endif

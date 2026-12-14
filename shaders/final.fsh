@@ -18,7 +18,7 @@ uniform sampler2D colortex4;
 void main(){
     vec3 color = texture2D(colortex0, texcoord).rgb;
 
-#if BLOOM_ENABLED == 1
+#ifdef BLOOM_ENABLED
     vec3 bloom = texture2D(colortex4, texcoord).rgb;
     color += bloom * BLOOM_STRENGTH;
 #endif

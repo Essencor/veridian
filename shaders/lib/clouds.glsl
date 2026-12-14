@@ -40,7 +40,7 @@ vec3 renderClouds(vec3 dir, vec3 sunDir, vec3 cameraPos, float frameTime,
                   float dayAmt, float dither, out float transmittance){
     transmittance = 1.0;
     vec3 scatter = vec3(0.0);
-#if CLOUDS_ENABLED == 0
+#ifndef CLOUDS_ENABLED
     return scatter;
 #endif
     if(dir.y < 0.02) return scatter;

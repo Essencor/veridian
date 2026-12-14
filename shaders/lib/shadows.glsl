@@ -53,7 +53,7 @@ vec3 shadowVisibility(sampler2D stex0, sampler2D stex1, sampler2D scolor,
         return vec3(1.0);                      
 
     float opaque = pcf(stex1, sp, angle);
-#if COLORED_SHADOWS == 1
+#ifdef COLORED_SHADOWS
     float all = pcf(stex0, sp, angle);
     vec3  tint = texture2D(scolor, sp.xy).rgb;
     vec3  colored = mix(tint, vec3(1.0), all); 

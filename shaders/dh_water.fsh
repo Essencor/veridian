@@ -14,7 +14,7 @@ uniform mat4 gbufferModelViewInverse;
 uniform vec3 sunPosition;
 
 void main(){
-#if DH_WATER_ENABLED == 0
+#ifndef DH_WATER_ENABLED
     discard;
 #endif
 

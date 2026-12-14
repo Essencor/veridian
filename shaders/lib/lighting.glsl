@@ -35,7 +35,7 @@ vec3 calcLighting(Material m, vec3 ambientLight, vec3 viewDirW,
     vec3 color = base + direct;
 
     
-#if SPECULAR_ENABLED == 1
+#ifdef SPECULAR_ENABLED
     vec3  h = normalize(lightDirW + viewDirW);
     float gloss = mix(24.0, 256.0, m.smoothness);
     float spec = pow(saturate(dot(m.normalW, h)), gloss) * (0.15 + m.reflectance);
@@ -53,7 +53,7 @@ float itemIdMask(int id, float target){
 }
 
 vec3 heldLightColorForId(int id){
-#if HELD_LIGHT_ENABLED == 0
+#ifndef HELD_LIGHT_ENABLED
     return vec3(0.0);
 #endif
     float warm = itemIdMask(id, 10002.0); 
@@ -74,7 +74,7 @@ float heldLightAmount(int heldItemId, int heldItemId2){
 }
 
 vec3 applyHeldLight(vec3 color, Material m, vec3 worldPos, int heldItemId, int heldItemId2){
-#if HELD_LIGHT_ENABLED == 0
+#ifndef HELD_LIGHT_ENABLED
     return color;
 #endif
     vec3 heldCol = heldLightColor(heldItemId, heldItemId2);
