@@ -1,4 +1,5 @@
 #version 120
+/* DRAWBUFFERS:012 */
 #include "lib/util.glsl"
 
 

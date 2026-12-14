@@ -1,4 +1,5 @@
 #version 120
+/* DRAWBUFFERS:012 */
 #include "lib/settings.glsl"
 #include "lib/util.glsl"
 #include "lib/shadows.glsl"
@@ -6,12 +7,10 @@
 
 
 
-varying vec2 texcoord;
 varying vec4 vColor;
 varying vec3 worldNormal;
 varying vec3 worldPos;
 
-uniform sampler2D texture;
 uniform sampler2D shadowtex0;
 uniform sampler2D shadowtex1;
 uniform sampler2D shadowcolor0;
@@ -22,10 +21,9 @@ uniform vec3 sunPosition;
 uniform vec3 shadowLightPosition;
 
 void main(){
-    vec4 tex = texture2D(texture, texcoord);
-    vec3 rawColor = tex.rgb * vColor.rgb;
+    vec3 rawColor = vColor.rgb;
     vec3 albedo = toLinear(rawColor);
-    float alpha = tex.a * vColor.a;
+    float alpha = vColor.a;
     if(alpha < 0.1) discard;
 
 #if DH_TERRAIN_WATER_FIX == 1

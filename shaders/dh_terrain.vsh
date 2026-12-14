@@ -2,7 +2,6 @@
 
 #include "lib/settings.glsl"
 
-varying vec2 texcoord;
 varying vec4 vColor;
 varying vec3 worldNormal;
 varying vec3 worldPos;
@@ -15,7 +14,6 @@ void main(){
     gl_Position = dhProjection * vp;
 
     worldPos = (gbufferModelViewInverse * vp).xyz;
-    texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).st;
     vColor   = gl_Color;
 
     vec3 vn = normalize(gl_NormalMatrix * gl_Normal);

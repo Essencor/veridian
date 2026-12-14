@@ -1,4 +1,5 @@
 #version 120
+/* DRAWBUFFERS:012 */
 
 #include "lib/settings.glsl"
 #include "lib/util.glsl"
@@ -128,5 +129,5 @@ void main(){
     gl_FragData[2] = vec4(waterSurface > 0.5 ? 0.9 : 0.0,
                           waterSurface > 0.5 ? 0.3 : 0.0,
                           0.0,
-                          waterSurface > 0.5 ? 0.5 : 0.0);
+                          waterSurface);
 }

@@ -100,9 +100,9 @@ vec3 moonDisc(vec3 dir, vec3 sunDir){
     float shade = 0.82 + 0.18 * pow(limb, 0.35);
 
     
-    shade -= 0.18 * smoothstep(0.22, 0.0, length(p - vec2(-0.28, 0.18)));
-    shade -= 0.13 * smoothstep(0.18, 0.0, length(p - vec2( 0.22,-0.12)));
-    shade -= 0.10 * smoothstep(0.14, 0.0, length(p - vec2( 0.02, 0.36)));
+    shade -= 0.18 * (1.0 - smoothstep(0.0, 0.22, length(p - vec2(-0.28, 0.18))));
+    shade -= 0.13 * (1.0 - smoothstep(0.0, 0.18, length(p - vec2( 0.22,-0.12))));
+    shade -= 0.10 * (1.0 - smoothstep(0.0, 0.14, length(p - vec2( 0.02, 0.36))));
     shade -= 0.08 * smoothstep(0.10, 0.0, length(p - vec2(-0.05,-0.34)));
 
     vec3 moonCol = vec3(0.78, 0.84, 0.95) * shade;

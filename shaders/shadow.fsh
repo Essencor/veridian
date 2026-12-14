@@ -1,7 +1,13 @@
 #version 120
+/* DRAWBUFFERS:01 */
 #include "lib/settings.glsl"
 #include "lib/blocklights.glsl"
 
+/*
+const int shadowcolor0Format = RGBA16F;
+const int shadowcolor1Format = RGBA16F;
+*/
+const vec4 shadowcolor1ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 
 varying vec2 texcoord;
 varying vec4 vColor;

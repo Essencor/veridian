@@ -1,4 +1,5 @@
 #version 120
+/* DRAWBUFFERS:012 */
 
 #include "lib/settings.glsl"
 #include "lib/util.glsl"
@@ -6,8 +7,6 @@
 
 
 
-varying vec2 texcoord;
-varying vec4 vColor;
 varying vec3 worldNormal;
 varying vec3 worldPos;
 

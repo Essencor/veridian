@@ -1,4 +1,5 @@
 #version 120
+/* DRAWBUFFERS:012 */
 #include "lib/settings.glsl"
 #include "lib/util.glsl"
 #include "lib/shadows.glsl"

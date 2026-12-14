@@ -12,7 +12,7 @@ float cloudHG(float c, float g){
 
 float cloudDensity(vec3 worldPos, float yLocal, vec2 wind){
     float h = saturate((yLocal - CLOUD_HEIGHT) / CLOUD_THICKNESS);
-    float profile = smoothstep(0.0, 0.18, h) * smoothstep(1.0, 0.5, h);
+    float profile = smoothstep(0.0, 0.18, h) * (1.0 - smoothstep(0.5, 1.0, h));
     if(profile <= 0.0) return 0.0;
 
     vec3 p = worldPos * 0.0021;
